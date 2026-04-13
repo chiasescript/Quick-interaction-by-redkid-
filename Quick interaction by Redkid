@@ -1,0 +1,23 @@
+-- Khai báo dịch vụ
+local ProximityPromptService = game:GetService("ProximityPromptService")
+
+-- Hàm để tối ưu hóa việc tương tác
+local function makeInstant(prompt)
+    -- Chỉnh thời gian giữ nút về 0 giây
+    prompt.HoldDuration = 0
+end
+
+-- Quét tất cả các Prompt hiện có trong game
+for _, prompt in pairs(game:GetDescendants()) do
+    if prompt:IsA("ProximityPrompt") then
+        makeInstant(prompt)
+    end
+end
+
+-- Tự động áp dụng cho các Prompt xuất hiện sau này (khi game load thêm)
+ProximityPromptService.PromptAdded:Connect(function(prompt)
+    makeInstant(prompt)
+end)
+
+print("Đã kích hoạt: Chế độ tương tác tức thì!")
+
